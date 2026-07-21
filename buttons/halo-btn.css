@@ -1,0 +1,73 @@
+/* ==================== ANIMATED HALO BUTTON ==================== */
+
+@property --halo-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.halo-button .elementor-button {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  border: 1px solid rgba(185, 255, 70, 0.35);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.halo-button .elementor-button::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  padding: 2px;
+  border-radius: inherit;
+
+  background: conic-gradient(
+    from var(--halo-angle),
+    transparent 0deg,
+    transparent 210deg,
+    #ffffff 255deg,
+    #b8ff3d 290deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.halo-button .elementor-button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 14px rgba(184, 255, 61, 0.35),
+    0 0 32px rgba(184, 255, 61, 0.18);
+}
+
+.halo-button .elementor-button:hover::before {
+  opacity: 1;
+  animation: button-halo-spin 1.6s linear infinite;
+}
+
+@keyframes button-halo-spin {
+  to {
+    --halo-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo-button .elementor-button:hover::before {
+    animation: none;
+  }
+}
